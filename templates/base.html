@@ -1,0 +1,126 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}{% endblock title %}</title>
+    
+    <!-- Подключаем Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Roboto+Mono&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Общие стили */
+        body {
+            margin: 0;
+            font-family: 'Inter', sans-serif;
+            background-color: #f9f9f9;
+            color: #2c3e50;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* Header */
+        .site-header {
+            background: linear-gradient(90deg, #34495e, #2c3e50);
+            color: white;
+            padding: 15px 0;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .site-header .logo {
+            margin: 0;
+            font-weight: 700;
+            font-size: 1.8rem;
+            display: inline-block;
+        }
+
+        .nav {
+            display: inline-block;
+            float: right;
+            margin-top: 5px;
+        }
+
+        .nav-link {
+            color: #ecf0f1;
+            text-decoration: none;
+            margin-left: 20px;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-link:hover {
+            color: #1abc9c;
+        }
+
+        .greeting {
+            font-weight: 500;
+            margin-right: 15px;
+        }
+
+        .logout {
+            font-weight: 600;
+        }
+
+        /* Main */
+        .site-main {
+            padding: 40px 0;
+        }
+
+        /* Footer */
+        .site-footer {
+            background: #ecf0f1;
+            color: #7f8c8d;
+            text-align: center;
+            padding: 20px 0;
+            font-size: 0.9rem;
+            border-top: 1px solid #dcdcdc;
+        }
+
+        /* Ссылки и кнопки - плавный эффект */
+        a {
+            transition: all 0.3s;
+        }
+
+        /* Дополнительно: плавный переход фона при наведении на nav-link */
+        .nav-link:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <h1 class="logo">My Finance Tracker</h1>
+            <nav class="nav">
+                {% if user.is_authenticated %}
+                    <span class="greeting">Привет, {{ user.username }}</span>
+                    <a href="{% url 'transactions_list' %}" class="nav-link">Транзакции</a>
+                    <a href="{% url 'summary' %}" class="nav-link">Баланс</a>
+                    <a href="{% url 'logout' %}" class="nav-link logout">Выйти</a>
+                {% else %}
+                    <a href="{% url 'login' %}" class="nav-link">Войти</a>
+                    <a href="{% url 'register' %}" class="nav-link">Регистрация</a>
+                {% endif %}
+            </nav>
+        </div>
+    </header>
+
+    <main class="site-main">
+        <div class="container">
+            {% block main %}
+            {% endblock main %}
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            © 2025 My Finance Tracker
+        </div>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+
+{% block title %}Баланс{% endblock title %}
+
+{% block main %}
+<style>
+.balance-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-top: 30px;
+    margin-bottom: 100px;
+    margin-top: 60px;
+}
+
+.balance-card {
+    flex: 1 1 250px;
+    background: #f0f4f8;
+    padding: 25px 20px;
+    border-radius: 15px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+    text-align: center;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.balance-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 30px rgba(0,0,0,0.15);
+}
+
+.balance-card h3 {
+    margin-bottom: 15px;
+    font-size: 1.2rem;
+    color: #2c3e50;
+}
+
+.balance-card p {
+    font-size: 1.5rem;
+    font-weight: 600;
+}
+
+.income {
+    color: #27ae60;
+}
+
+.expense {
+    color: #e74c3c;
+}
+
+.balance {
+    color: #2980b9;
+}
+</style>
+
+<h2>Баланс пользователя</h2>
+<div class="balance-container">
+    <div class="balance-card income">
+        <h3>Общий доход</h3>
+        <p>{{ total_income }}</p>
+    </div>
+    <div class="balance-card expense">
+        <h3>Общий расход</h3>
+        <p>{{ total_expense }}</p>
+    </div>
+    <div class="balance-card balance">
+        <h3>Баланс</h3>
+        <p>{{ balance }}</p>
+    </div>
+</div>
+{% endblock main %}

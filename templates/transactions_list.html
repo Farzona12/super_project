@@ -1,0 +1,185 @@
+{% extends "base.html" %}
+
+{% block title %}Транзакции{% endblock title %}
+
+{% block main %}
+
+<style>
+h2, h3 {
+    color: #2c3e50;
+}
+
+.transactions-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    margin-bottom: 40px;
+    font-family: 'Inter', sans-serif;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+}
+
+.transactions-table th {
+    background-color: #34495e;
+    color: white;
+    font-weight: 600;
+    padding: 12px 15px;
+    text-align: left;
+}
+
+.transactions-table th:first-child {
+    border-radius: 12px 0 0 12px;
+}
+.transactions-table th:last-child {
+    border-radius: 0 12px 12px 0;
+}
+
+.transactions-table tr {
+    background-color: #f2f6fc;
+    transition: background 0.3s;
+}
+
+.transactions-table tr:hover {
+    background-color: #dce6f3;
+}
+
+.transactions-table td {
+    padding: 12px 15px;
+    background: transparent;
+}
+
+.transactions-table td:first-child {
+    border-radius: 12px 0 0 12px;
+}
+
+.transactions-table td:last-child {
+    border-radius: 0 12px 12px 0;
+}
+
+.transactions-table a {
+    color: #2980b9;
+    text-decoration: none;
+    margin-right: 10px;
+    transition: color 0.3s;
+}
+
+.transactions-table a:hover {
+    color: #1abc9c;
+}
+
+.transaction-form {
+    background: #f0f4f8;
+    padding: 30px 25px;
+    border-radius: 15px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+    max-width: 500px;
+    margin: 40px auto 0 auto;
+}
+
+.transaction-form h3 {
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.transaction-form input[type="number"],
+.transaction-form input[type="text"],
+.transaction-form select,
+.transaction-form textarea {
+    width: 100%;
+    padding: 10px 12px;
+    margin-bottom: 15px;
+    border: 1px solid #ccd6e0;
+    border-radius: 10px;
+    font-size: 1rem;
+    box-sizing: border-box;
+    transition: all 0.3s ease;
+}
+
+.transaction-form input[type="number"]:focus,
+.transaction-form input[type="text"]:focus,
+.transaction-form select:focus,
+.transaction-form textarea:focus {
+    border-color: #27ae60;
+    box-shadow: 0 0 8px rgba(39, 174, 96, 0.3);
+    outline: none;
+}
+
+.transaction-form textarea {
+    resize: vertical;
+    min-height: 60px;
+}
+
+.transaction-form input[type="submit"] {
+    width: 100%;
+    padding: 12px;
+    background: linear-gradient(135deg, #27ae60, #2ecc71);
+    color: white;
+    font-weight: 600;
+    font-size: 1rem;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+.transaction-form input[type="submit"]:hover {
+    background: linear-gradient(135deg, #2ecc71, #27ae60);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+}
+</style>
+
+<h2>Транзакции</h2>
+
+<table class="transactions-table">
+    <tr>
+        <th>ID</th>
+        <th>Amount</th>
+        <th>Type</th>
+        <th>Category</th>
+        <th>Description</th>
+        <th>Actions</th>
+    </tr>
+    {% for t in trxs %}
+    <tr>
+        <td>{{ t.id }}</td>
+        <td>{{ t.amount }}</td>
+        <td>{{ t.type }}</td>
+        <td>{{ t.category }}</td>
+        <td>{{ t.description }}</td>
+        <td>
+            <a href="{% url 'transaction_detail' t.id %}">View</a>
+            <a href="{% url 'transaction_update' t.id %}">Edit</a>
+            <a href="{% url 'transaction_delete' t.id %}">Delete</a>
+        </td>
+    </tr>
+    {% empty %}
+    <tr>
+        <td colspan="6" style="text-align:center;">Транзакций нет</td>
+    </tr>
+    {% endfor %}
+</table>
+
+<div class="transaction-form">
+    <h3>Добавить транзакцию</h3>
+    <form action="" method="post">
+        {% csrf_token %}
+        <label>Amount:</label>
+        <input type="number" step="0.01" name="amount" required>
+
+        <label>Type:</label>
+        <select name="type" required>
+            <option value="income">Доход</option>
+            <option value="expense">Расход</option>
+        </select>
+
+        <label>Category:</label>
+        <input type="text" name="category" required>
+
+        <label>Description:</label>
+        <textarea name="description"></textarea>
+
+        <input type="submit" value="Add">
+    </form>
+</div>
+{% endblock main %}
