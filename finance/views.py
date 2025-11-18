@@ -1,6 +1,7 @@
 from django.shortcuts import redirect, render, HttpResponse
 from .models import Transaction
 from decimal import Decimal
+from django.db.models import Q
 from django.contrib.auth.hashers import make_password
 from django.contrib.auth.models import User
 from django.contrib.auth import login, logout, authenticate
@@ -92,9 +93,18 @@ def transactions_list_create(request):
         return redirect("/login/")
 
     if request.method == "GET":
-        trxs = Transaction.objects.filter(user=request.user)
-        return render(request, "transactions_list.html", context={"trxs": trxs})
-
+        transactions = Transaction.objects.filter(user=request.user)
+        print('Hello')
+        q = request.GET.get("search", None)
+        if q:
+            transactions = transactions.filter(description__icontains=q)
+        from_amount = request.GET.get("from_amount", None)
+        to_amount = request.GET.get("to_amount", None)
+        if from_amount and to_amount:
+            print('YES')
+            transactions = transactions.filter(amount__gte=from_amount, amount__lte=to_amount)
+        return render(request, 'transactions_list.html', context={'trxs':transactions})
+    
     elif request.method == "POST":
         try:
             amount = Decimal(request.POST.get("amount"))
@@ -223,3 +233,4 @@ def summary_view(request):
         "total_expense": total_expense,
         "balance": balance
     })
+
