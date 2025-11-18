@@ -103,8 +103,18 @@ def transactions_list_create(request):
         if from_amount and to_amount:
             print('YES')
             transactions = transactions.filter(amount__gte=from_amount, amount__lte=to_amount)
+        if from_amount and not to_amount:
+            transactions = transactions.filter(amount__gte=from_amount)
+        if not from_amount and to_amount:
+            transactions = transactions.filter(amount__lte=to_amount)
+        
+        
+
+
         return render(request, 'transactions_list.html', context={'trxs':transactions})
     
+
+
     elif request.method == "POST":
         try:
             amount = Decimal(request.POST.get("amount"))
