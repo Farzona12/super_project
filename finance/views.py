@@ -2,7 +2,7 @@ from django.shortcuts import redirect, render, HttpResponse
 from .models import Transaction
 from decimal import Decimal
 from django.db.models import Q
-from datetime import date
+from datetime import date, timedelta
 from django.contrib.auth.hashers import make_password
 from django.contrib.auth.models import User
 from django.contrib.auth import login, logout, authenticate
@@ -109,9 +109,11 @@ def transactions_list_create(request):
         if not from_amount and to_amount:
             transactions = transactions.filter(amount__lte=to_amount)
         
-        today = request.GET.get("today", None)
-        if today:
-            transactions = transactions.filter(date__date=today)
+        today = date.today()
+
+        d = request.GET.get("today", None)
+        if d:
+            transactions = transactions.filter(date=today)
 
 
         return render(request, 'transactions_list.html', context={'trxs':transactions})
